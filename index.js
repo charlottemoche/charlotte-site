@@ -78,7 +78,11 @@ function showPainting(index) {
   paintingIndex = (index + paintings.length) % paintings.length;
   const { full, title } = paintings[paintingIndex].dataset;
   const img = document.getElementById('painting-modal-img');
+  // Hide until the new painting has loaded so the previous one never flashes
+  img.style.opacity = '0';
+  img.onload = () => { img.style.opacity = '1'; };
   img.src = full;
+  if (img.complete && img.naturalWidth) img.style.opacity = '1';
   img.alt = `${title}, watercolor painting`;
   document.getElementById('painting-modal-title').textContent = title;
 }
@@ -109,8 +113,9 @@ document.addEventListener('keydown', e => {
 
 document.querySelectorAll('#photo-modal, #resume-modal, #painting-modal, .case-modal').forEach(modal => {
   modal.addEventListener('transitionend', e => {
-    if (e.propertyName === 'opacity' && modal.classList.contains('opacity-0')) {
+    if (e.target === modal && e.propertyName === 'opacity' && modal.classList.contains('opacity-0')) {
       modal.classList.add('hidden');
+      if (modal === paintingModal) document.getElementById('painting-modal-img').removeAttribute('src');
     }
   });
 });
@@ -168,11 +173,9 @@ navLinks.forEach(link => {
 });
 
 const roles = [
-  "Product engineer based in Brooklyn",
-  "Product designer, too",
+  "Designer and engineer based in Brooklyn",
   "Painting major turned coder",
-  "Bread baker and watercolor enthusiast",
-  "Mediocre player of musical instruments"
+  "Bread baker and watercolor enthusiast"
 ];
 
 const roleEl = document.getElementById('role-text');
