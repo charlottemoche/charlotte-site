@@ -203,3 +203,14 @@ function eraseRole() {
 }
 
 typeRole(roles[roleIndex]);
+
+// Sidebar watercolor: move the hover spotlight with the cursor
+const sidebar = document.querySelector('aside');
+const watercolorReveal = sidebar?.querySelector('.watercolor-reveal');
+
+sidebar?.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || !watercolorReveal) return;
+  const rect = sidebar.getBoundingClientRect();
+  watercolorReveal.style.setProperty('--x', `${e.clientX - rect.left}px`);
+  watercolorReveal.style.setProperty('--y', `${e.clientY - rect.top}px`);
+});
