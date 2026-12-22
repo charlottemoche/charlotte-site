@@ -53,3 +53,37 @@ body {
     scrollbar-width: none;
     /* Firefox */
 }
+
+@layer components {
+    /* Case study modal pieces */
+    .case-heading {
+        font-family: 'Instrument Serif', serif;
+        @apply italic text-2xl lg:text-3xl text-theme-forest mb-4;
+    }
+
+    .case-body {
+        @apply text-sm lg:text-base text-theme-forest/70 leading-relaxed max-w-2xl;
+    }
+
+    /* Prompt text: replace with your own words, then remove this class */
+    .case-prompt {
+        @apply italic text-theme-forest/40;
+    }
+
+    .case-meta-label {
+        @apply text-xs text-theme-forest/50 mb-1;
+    }
+
+    /* Empty media spot: swap for an <img> or <video> with class="case-media" */
+    .media-slot {
+        @apply w-full rounded-2xl overflow-clip border border-dashed border-theme-forest/20 bg-theme-forest/[0.02] flex items-center justify-center text-center text-sm text-theme-forest/40 p-6;
+    }
+
+    .case-media {
+        @apply w-full rounded-3xl object-cover overflow-clip;
+    }
+
+    .case-caption {
+        @apply text-xs text-theme-forest/50 mt-2;
+    }
+}

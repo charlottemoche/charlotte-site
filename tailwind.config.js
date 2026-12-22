@@ -12,7 +12,7 @@ let theme = {
 
 module.exports = {
   darkMode: 'selector',
-  content: ['./**/*.html', './src/**/*.js'],
+  content: ['./**/*.html', './src/**/*.js', './index.js'],
   theme: {
     colors: {
       theme

@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,wght@0,300;0,400;0,500;1,400&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Baskervville:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:ital,wght@0,300;0,400;0,500;1,400&display=swap"
         rel="stylesheet">
     <link href="/public/styles.css" rel="stylesheet">
 
@@ -67,6 +67,688 @@
         </div>
     </div>
 
+    <!-- Painting lightbox -->
+    <div id="painting-modal" role="dialog" aria-modal="true" aria-label="Watercolor painting"
+        class="hidden fixed inset-0 z-50 bg-theme-wood/90 flex flex-col items-center justify-center p-6 transition-opacity duration-500 opacity-0 pointer-events-none"
+        onclick="if(event.target === this) closeModal(this)">
+        <button type="button" onclick="closeModal(this.closest('#painting-modal'))" aria-label="Close"
+            class="absolute top-4 right-4 w-9 h-9 rounded-full bg-theme-white/10 text-theme-white hover:bg-theme-white/20 transition-colors flex items-center justify-center text-xl leading-none">
+            &times;
+        </button>
+        <button type="button" data-step="-1" aria-label="Previous painting"
+            class="painting-step absolute left-2 lg:left-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-theme-white/10 text-theme-white hover:bg-theme-white/20 transition-colors flex items-center justify-center">
+            &larr;
+        </button>
+        <button type="button" data-step="1" aria-label="Next painting"
+            class="painting-step absolute right-2 lg:right-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-theme-white/10 text-theme-white hover:bg-theme-white/20 transition-colors flex items-center justify-center">
+            &rarr;
+        </button>
+        <img id="painting-modal-img" src="" alt=""
+            class="max-w-[calc(100%-5rem)] max-h-[82dvh] rounded-xl shadow-lg object-contain" />
+        <p id="painting-modal-title" class="font-display italic text-2xl text-theme-white mt-4"></p>
+    </div>
+
+    <!-- Case study: Grain -->
+    <div id="case-grain" role="dialog" aria-modal="true" aria-labelledby="case-grain-title"
+        class="case-modal hidden fixed inset-0 z-50 bg-theme-wood/50 flex items-end lg:items-center justify-center lg:p-6 transition-opacity duration-500 opacity-0 pointer-events-none"
+        onclick="if(event.target === this) closeModal(this)">
+        <div class="case-panel bg-theme-white w-full max-w-4xl h-[100dvh] lg:h-[90dvh] lg:rounded-3xl overflow-y-auto overscroll-contain">
+
+            <div class="sticky top-0 z-10 bg-theme-white/90 backdrop-blur-md border-b border-theme-forest/10 flex items-center justify-between px-6 lg:px-8 lg:py-6 py-4">
+                <span class="text-sm font-medium text-theme-forest">Grain <span class="text-theme-forest/40">· Case study</span></span>
+                <button type="button" onclick="closeModal(this.closest('.case-modal'))" aria-label="Close"
+                    class="w-8 h-8 rounded-full border border-theme-forest/10 text-theme-forest hover:text-theme-sea hover:bg-theme-lake/10 transition-colors flex items-center justify-center text-lg leading-none">
+                    &times;
+                </button>
+            </div>
+
+            <article class="px-6 lg:px-12 py-10 lg:py-14 space-y-14 lg:space-y-20">
+
+                <!-- Header -->
+                <header class="space-y-8">
+                    <div class="flex items-center gap-5">
+                        <img src="public/images/grain.svg" alt="" class="w-14 h-14 rounded-xl object-contain border border-theme-forest/10 shadow-sm bg-theme-lake/10 p-1">
+                        <div>
+                            <h2 id="case-grain-title" class="font-display text-5xl text-theme-forest tracking-tight leading-none">Grain</h2>
+                            <p class="text-theme-sea font-medium mt-2">Cost and inventory tracking for anyone with a kitchen</p>
+                        </div>
+                    </div>
+
+                    <dl class="grid grid-cols-2 lg:grid-cols-4 gap-6 py-6 border-y border-theme-forest/10 text-sm">
+                        <div>
+                            <dt class="case-meta-label">Role</dt>
+                            <dd class="text-theme-forest">Sole designer and engineer</dd>
+                        </div>
+                        <div>
+                            <dt class="case-meta-label">Timeline</dt>
+                            <dd class="text-theme-forest">Sep 2026 - now</dd>
+                        </div>
+                        <div>
+                            <dt class="case-meta-label">Prototyped with</dt>
+                            <dd class="text-theme-forest">React, Tailwind, Express, Postgres</dd>
+                        </div>
+                        <div>
+                            <dt class="case-meta-label">Live</dt>
+                            <dd><a href="https://graincost.com" target="_blank" class="text-theme-sea hover:underline">graincost.com ↗</a></dd>
+                        </div>
+                    </dl>
+
+                    <div class="rounded-2xl bg-gradient-to-br from-theme-sea/10 via-theme-cream to-theme-lake/20 border border-theme-forest/10 px-4 sm:px-10 pt-8 sm:pt-12 overflow-hidden">
+                        <div class="grid grid-cols-3 gap-3 sm:gap-6 items-start">
+                            <img src="public/images/design/grain/log.webp" alt="Log a purchase screen" loading="lazy" class="w-full rounded-2xl border border-theme-forest/10 shadow-lg translate-y-6">
+                            <img src="public/images/design/grain/menu.webp" alt="Recipe cost breakdown for a chocolate chip cookie" loading="lazy" class="w-full rounded-2xl border border-theme-forest/10 shadow-lg ">
+                            <img src="public/images/design/grain/ask.webp" alt="Ask Grain, answering questions about prices" loading="lazy" class="w-full rounded-2xl border border-theme-forest/10 shadow-lg translate-y-6">
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Problem -->
+                <section>
+                    <h3 class="case-heading">The problem</h3>
+                    <div class="case-body space-y-4">
+                        <p>
+                            Independent restaurants, bars, bakeries, and cafes rarely buy from just one distributor.
+                            A week of purchasing might be a distributor invoice, a farmers market receipt, a liquor
+                            store run, a wholesale club trip, or cash off a truck.
+                        </p>
+                        <p>
+                            I spent nearly a decade working in restaurants, so I knew this problem firsthand. Grain
+                            reads a photo instead. If you can take a picture of it, you can log it.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Prototyping in code -->
+                <section>
+                    <h3 class="case-heading">Designing in code</h3>
+                    <div class="case-body space-y-4 mb-6">
+                        <p>
+                            I designed Grain in the browser, building each screen in React and Tailwind and refining
+                            it in place. The first week of commits is mostly that: the theme, inputs, buttons,
+                            navigation, logo, and splash screen.
+                        </p>
+                        <p>Early on, I also asked a friend who owns a restaurant and bar a lot of questions, and her answers helped shape the direction Grain took.</p>
+                    </div>
+                    <figure class="max-w-xl">
+                        <video src="public/images/design/grain/ask.mp4" poster="public/images/design/grain/ask-poster.jpg" class="case-media border-0" autoplay muted loop playsinline></video>
+                        <figcaption class="case-caption">Ask Grain: plain-English questions about your own costs and prices.</figcaption>
+                    </figure>
+                </section>
+
+                <!-- Decisions -->
+                <section>
+                    <h3 class="case-heading">Design decisions</h3>
+                    <div class="space-y-12">
+                        <div class="grid sm:grid-cols-2 gap-6 sm:gap-10 items-center">
+                            <div class="case-body space-y-2">
+                                <h4 class="font-medium text-theme-forest">A photo is the integration</h4>
+                                <p>
+                                    Scan a printed receipt, a distributor invoice, or a handwritten note. AI only fills
+                                    in a starting point. Nothing is logged until you confirm it.
+                                </p>
+                            </div>
+                            <div class="max-w-[260px] mx-auto"><img src="public/images/design/grain/log.webp" alt="Log a purchase: scan a receipt or enter it by hand" loading="lazy" class="w-full rounded-2xl border border-theme-forest/10 shadow-lg "></div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="case-body space-y-2">
+                                <h4 class="font-medium text-theme-forest">Staff see the recipe, not the price</h4>
+                                <p>
+                                    Owners get unlimited staff logins. Staff can see items and recipes and do stock
+                                    counts, but never prices or costs. One toggle shows both sides.
+                                </p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 sm:gap-8 max-w-xl">
+                                <figure>
+                                    <img src="public/images/design/grain/menu.webp" alt="Owner view: recipe with costs and profit" loading="lazy" class="w-full rounded-2xl border border-theme-forest/10 shadow-lg ">
+                                    <figcaption class="case-caption">Owner view</figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="public/images/design/grain/staff.webp" alt="Staff view: menu items without prices" loading="lazy" class="w-full rounded-2xl border border-theme-forest/10 shadow-lg ">
+                                    <figcaption class="case-caption">Staff view</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-6 sm:gap-10 items-center">
+                            <div class="case-body space-y-2">
+                                <h4 class="font-medium text-theme-forest">Plain language, end to end</h4>
+                                <p>
+                                    Screens ask questions the way people talk, like "What's on the shelf?" Counts are
+                                    entered in each item's own unit, and only the amounts you change are saved.
+                                </p>
+                            </div>
+                            <div class="max-w-[260px] mx-auto"><img src="public/images/design/grain/stock.webp" alt="Stock count screen" loading="lazy" class="w-full rounded-2xl border border-theme-forest/10 shadow-lg "></div>
+                        </div>
+
+                        <div class="case-body space-y-2">
+                            <h4 class="font-medium text-theme-forest">Leaving things out on purpose</h4>
+                            <p>
+                                No distributor integrations and no multi-location support.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Iterations -->
+                <section>
+                    <h3 class="case-heading">From Willow to Grain</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <figure>
+                            <div class="aspect-[4/3] rounded-2xl border border-theme-forest/10 bg-theme-cream flex items-center justify-center p-8 sm:p-12">
+                                <img src="public/images/design/grain/logo-willow.svg" alt="Original Willow wordmark" class="w-full max-h-full object-contain">
+                            </div>
+                            <figcaption class="case-caption">Sept 15 · First build, named Willow</figcaption>
+                        </figure>
+                        <figure>
+                            <div class="aspect-[4/3] rounded-2xl border border-theme-forest/10 bg-theme-cream flex items-center justify-center p-8 sm:p-12">
+                                <img src="public/images/design/grain/logo.svg" alt="Grain wordmark with a wheat stalk for the i" class="w-full max-h-full object-contain">
+                            </div>
+                            <figcaption class="case-caption">Sept 21 · Renamed Grain, with a wheat stalk for the i</figcaption>
+                        </figure>
+                    </div>
+                    <p class="case-body mt-6">I designed both wordmarks, the original Willow and the Grain logo with its wheat stalk. I renamed Willow to Grain to pair it with my own bread business. I noticed the costing feature was especially helpful for bakers, and that shaped the pivot and where I've taken it since. Grain also felt more descriptive of the product.</p>
+                </section>
+
+                <!-- Design system -->
+                <section>
+                    <h3 class="case-heading">Design system</h3>
+                    <p class="case-body mb-8">
+                        Grain runs on a small design system I built in React and Tailwind: a palette, two typefaces,
+                        and a set of shared components that every screen is made from.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-4 sm:grid-cols-7 gap-2 sm:gap-3">
+                                <div class="rounded-xl border border-theme-forest/10 p-3 aspect-square flex flex-col justify-end text-theme-white" style="background:#093c2e">
+                                    <span class="text-xs font-medium">Forest</span>
+                                    <span class="text-[10px] opacity-70">#093c2e</span>
+                                </div>
+                                <div class="rounded-xl border border-theme-forest/10 p-3 aspect-square flex flex-col justify-end text-theme-white" style="background:#0f6d5b">
+                                    <span class="text-xs font-medium">Sea</span>
+                                    <span class="text-[10px] opacity-70">#0f6d5b</span>
+                                </div>
+                                <div class="rounded-xl border border-theme-forest/10 p-3 aspect-square flex flex-col justify-end text-theme-white" style="background:#607CB3">
+                                    <span class="text-xs font-medium">Ocean</span>
+                                    <span class="text-[10px] opacity-70">#607cb3</span>
+                                </div>
+                                <div class="rounded-xl border border-theme-forest/10 p-3 aspect-square flex flex-col justify-end text-theme-forest" style="background:#a2bef3">
+                                    <span class="text-xs font-medium">Lake</span>
+                                    <span class="text-[10px] opacity-70">#a2bef3</span>
+                                </div>
+                                <div class="rounded-xl border border-theme-forest/10 p-3 aspect-square flex flex-col justify-end text-theme-forest" style="background:#f8dc7a">
+                                    <span class="text-xs font-medium">Butter</span>
+                                    <span class="text-[10px] opacity-70">#f8dc7a</span>
+                                </div>
+                                <div class="rounded-xl border border-theme-forest/10 p-3 aspect-square flex flex-col justify-end text-theme-forest" style="background:#f2955a">
+                                    <span class="text-xs font-medium">Sun</span>
+                                    <span class="text-[10px] opacity-70">#f2955a</span>
+                                </div>
+                                <div class="rounded-xl border border-theme-forest/10 p-3 aspect-square flex flex-col justify-end text-theme-forest" style="background:#fbfaf7">
+                                    <span class="text-xs font-medium">Cream</span>
+                                    <span class="text-[10px] opacity-70">#fbfaf7</span>
+                                </div>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="rounded-2xl border border-theme-forest/10 p-6">
+                                <p class="case-meta-label">Headings · Baskervville</p>
+                                <p class="text-3xl text-theme-forest whitespace-nowrap" style="font-family: 'Baskervville', serif; font-weight: 500;">Log a purchase</p>
+                            </div>
+                            <div class="rounded-2xl border border-theme-forest/10 p-6">
+                                <p class="case-meta-label">Interface · Inter</p>
+                                <p class="text-xl font-medium text-theme-forest" style="font-family: 'Inter', sans-serif;">What's on the shelf?</p>
+                                <p class="text-sm text-theme-forest/60 mt-1" style="font-family: 'Inter', sans-serif;">Only the amounts you change are saved.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Components, rebuilt with the same styles as Grain's React components -->
+                    <div class="mt-10 rounded-2xl border border-theme-forest/10 bg-gradient-to-br from-[#0f6d5b]/[0.06] via-[#fbfaf7] to-[#a2bef3]/20 p-5 sm:p-8 space-y-10" aria-label="Grain components">
+                        <div>
+                            <p class="case-meta-label mb-3">Buttons</p>
+                            <div class="flex flex-wrap gap-x-6 gap-y-4">
+                                <div class="space-y-2">
+                                    <span class="inline-block border-[1.5px] font-medium rounded-lg transition-all duration-300 w-fit px-5 py-2 text-sm border-[#093c2e] bg-[#093c2e] text-[#fbfaf7] hover:bg-[#0f6d5b] hover:border-[#0f6d5b]">Choose a photo</span>
+                                    <p class="text-xs text-theme-forest/50">Primary</p>
+                                </div>
+                                <div class="space-y-2">
+                                    <span class="inline-block border-[1.5px] font-medium rounded-lg transition-all duration-300 w-fit px-5 py-2 text-sm border-[#093c2e]/70 bg-[#ffffff] text-[#07261d] hover:bg-[#093c2e] hover:text-[#ffffff]">Edit</span>
+                                    <p class="text-xs text-theme-forest/50">Secondary</p>
+                                </div>
+                                <div class="space-y-2">
+                                    <span class="inline-block border-[1.5px] font-medium rounded-lg transition-all duration-300 w-fit px-5 py-2 text-sm border-[#093c2e] bg-[#0f6d5b]/20 hover:bg-[#0f6d5b]/40 text-[#07261d]">Scan</span>
+                                    <p class="text-xs text-theme-forest/50">Tertiary</p>
+                                </div>
+                                <div class="space-y-2">
+                                    <span class="inline-block border-[1.5px] font-medium rounded-lg transition-all duration-300 w-fit px-5 py-2 text-sm border-[#b91c1c] bg-[#ffffff] text-[#b91c1c] hover:bg-[#b91c1c] hover:text-[#ffffff]">Delete</span>
+                                    <p class="text-xs text-theme-forest/50">Destructive</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-8">
+                            <div>
+                                <p class="case-meta-label mb-3">Toggle</p>
+                                <div class="inline-flex rounded-xl border border-[#093c2e]/20 bg-[#ffffff] p-1">
+                                    <span class="rounded-xl px-4 py-1.5 text-sm font-medium border border-[#093c2e]/20 bg-[#fbfaf7] text-[#07261d] shadow">Owner view</span>
+                                    <span class="rounded-xl px-4 py-1.5 text-sm font-medium text-[#68706e]">Staff view</span>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="case-meta-label mb-3">Field</p>
+                                <span class="mb-1 block text-sm font-medium text-[#0f6d5b]">Item</span>
+                                <span class="block w-full rounded-lg border border-[#093c2e]/25 bg-[#ffffff] px-3.5 py-2 text-sm text-[#07261d]/40">e.g. Lemon</span>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-8 items-start">
+                            <div>
+                                <p class="case-meta-label mb-3">Stat cards</p>
+                                <div class="flex flex-wrap gap-4">
+                                    <div class="rounded-xl border border-[#0f6d5b]/20 bg-[#0f6d5b]/10 p-4 space-y-5">
+                                        <div class="text-sm text-[#68706e]">Spent this month</div>
+                                        <div class="text-3xl tabular-nums leading-none text-[#07261d]" style="font-family: 'Baskervville', serif; font-weight: 500;">$1,240</div>
+                                    </div>
+                                    <div class="rounded-xl border border-[#0f6d5b]/20 bg-[#0f6d5b]/10 p-4 space-y-5">
+                                        <div class="text-sm text-[#68706e]">Saved this month</div>
+                                        <div class="text-3xl tabular-nums leading-none text-[#07261d]" style="font-family: 'Baskervville', serif; font-weight: 500;">$86</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="case-meta-label mb-3">Container</p>
+                                <div class="rounded-xl border border-[#093c2e]/15 bg-[#fefefe] shadow-[0_10px_30px_-14px_rgb(9_60_46_/_0.22)] p-4 lg:p-6">
+                                    <div class="mb-4">
+                                        <div class="text-lg font-medium leading-tight text-[#07261d]">Scan a receipt or invoice</div>
+                                        <p class="mt-0.5 text-sm text-[#07261d]/70">A photo of a printed receipt, a distributor invoice, or a handwritten note.</p>
+                                    </div>
+                                    <span class="inline-block border-[1.5px] font-medium rounded-lg transition-all duration-300 w-fit px-5 py-2 text-sm border-[#093c2e] bg-[#093c2e] text-[#fbfaf7] hover:bg-[#0f6d5b] hover:border-[#0f6d5b]">Choose a photo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sidebar and icons -->
+                <section>
+                    <h3 class="case-heading">Sidebar and icons</h3>
+                    <p class="case-body mb-8">
+                        I designed the sidebar icons too: one simple line icon for each part of the app, set in soft
+                        tiles so they read clearly on the dark green.
+                    </p>
+                    <div class="grid sm:grid-cols-5 gap-8 items-start">
+                        <div class="sm:col-span-2 max-w-[240px] mx-auto w-full">
+                            <div class="flex flex-col gap-6 rounded-xl bg-gradient-to-b from-[#093c2e] to-[#07261d] px-5 py-8 shadow-lg" aria-label="Grain sidebar">
+                                <img src="public/images/design/grain/logo.svg" alt="Grain" class="h-9 w-auto self-start brightness-0 invert">
+                                <div class="flex flex-col gap-1">
+                                    <div class="flex items-center gap-3 rounded-xl py-1.5 pl-1.5 pr-4 text-sm font-medium bg-[#fbfaf7] text-[#07261d]">
+                                        <span class="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#ffffff]/80">
+                                            <span class="absolute inset-0 bg-[#0f6d5b]/20"></span>
+                                            <img src="public/images/design/grain/icons/house.svg" alt="" class="relative h-4 w-4">
+                                        </span>
+                                        Overview
+                                    </div>
+                                    <div class="flex items-center gap-3 rounded-xl py-1.5 pl-1.5 pr-4 text-sm font-medium text-[#fbfaf7]/70">
+                                        <span class="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#ffffff]/80">
+                                            <span class="absolute inset-0 bg-[#0f6d5b]/30"></span>
+                                            <img src="public/images/design/grain/icons/shop.svg" alt="" class="relative h-4 w-4">
+                                        </span>
+                                        Purchases
+                                    </div>
+                                    <div class="flex items-center gap-3 rounded-xl py-1.5 pl-1.5 pr-4 text-sm font-medium text-[#fbfaf7]/70">
+                                        <span class="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#ffffff]/80">
+                                            <span class="absolute inset-0 bg-[#0f6d5b]/30"></span>
+                                            <img src="public/images/design/grain/icons/receipt.svg" alt="" class="relative h-4 w-4">
+                                        </span>
+                                        Sales
+                                    </div>
+                                    <div class="flex items-center gap-3 rounded-xl py-1.5 pl-1.5 pr-4 text-sm font-medium text-[#fbfaf7]/70">
+                                        <span class="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#ffffff]/80">
+                                            <span class="absolute inset-0 bg-[#0f6d5b]/30"></span>
+                                            <img src="public/images/design/grain/icons/tips.svg" alt="" class="relative h-4 w-4">
+                                        </span>
+                                        Tips
+                                    </div>
+                                    <div class="flex items-center gap-3 rounded-xl py-1.5 pl-1.5 pr-4 text-sm font-medium text-[#fbfaf7]/70">
+                                        <span class="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#ffffff]/80">
+                                            <span class="absolute inset-0 bg-[#0f6d5b]/30"></span>
+                                            <img src="public/images/design/grain/icons/drink.svg" alt="" class="relative h-4 w-4">
+                                        </span>
+                                        Menu
+                                    </div>
+                                    <div class="flex items-center gap-3 rounded-xl py-1.5 pl-1.5 pr-4 text-sm font-medium text-[#fbfaf7]/70">
+                                        <span class="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#ffffff]/80">
+                                            <span class="absolute inset-0 bg-[#0f6d5b]/30"></span>
+                                            <img src="public/images/design/grain/icons/leaf.svg" alt="" class="relative h-[18px] w-[18px]">
+                                        </span>
+                                        Inventory
+                                    </div>
+                                    <div class="flex items-center gap-3 rounded-xl py-1.5 pl-1.5 pr-4 text-sm font-medium text-[#fbfaf7]/70">
+                                        <span class="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#ffffff]/80">
+                                            <span class="absolute inset-0 bg-[#0f6d5b]/30"></span>
+                                            <img src="public/images/design/grain/icons/ask.svg" alt="" class="relative h-4 w-4">
+                                        </span>
+                                        Ask
+                                    </div>
+                                </div>
+                                <div class="text-sm font-medium text-[#fbfaf7]/70 pt-4">Account</div>
+                            </div>
+                        </div>
+                        <div class="sm:col-span-3 grid grid-cols-4 gap-3 sm:gap-4">
+                            <figure class="flex flex-col items-center gap-2">
+                                <div class="relative w-full aspect-square rounded-2xl bg-theme-cream border border-theme-forest/10">
+                                    <img src="public/images/design/grain/icons/house.svg" alt="Overview icon" loading="lazy" class="absolute inset-[26%] w-[48%] h-[48%] object-contain">
+                                </div>
+                                <figcaption class="text-xs text-theme-forest/60 text-center">Overview</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <div class="relative w-full aspect-square rounded-2xl bg-theme-cream border border-theme-forest/10">
+                                    <img src="public/images/design/grain/icons/shop.svg" alt="Purchases icon" loading="lazy" class="absolute inset-[26%] w-[48%] h-[48%] object-contain">
+                                </div>
+                                <figcaption class="text-xs text-theme-forest/60 text-center">Purchases</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <div class="relative w-full aspect-square rounded-2xl bg-theme-cream border border-theme-forest/10">
+                                    <img src="public/images/design/grain/icons/receipt.svg" alt="Sales icon" loading="lazy" class="absolute inset-[26%] w-[48%] h-[48%] object-contain">
+                                </div>
+                                <figcaption class="text-xs text-theme-forest/60 text-center">Sales</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <div class="relative w-full aspect-square rounded-2xl bg-theme-cream border border-theme-forest/10">
+                                    <img src="public/images/design/grain/icons/tips.svg" alt="Tips icon" loading="lazy" class="absolute inset-[26%] w-[48%] h-[48%] object-contain">
+                                </div>
+                                <figcaption class="text-xs text-theme-forest/60 text-center">Tips</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <div class="relative w-full aspect-square rounded-2xl bg-theme-cream border border-theme-forest/10">
+                                    <img src="public/images/design/grain/icons/drink.svg" alt="Menu icon" loading="lazy" class="absolute inset-[26%] w-[48%] h-[48%] object-contain">
+                                </div>
+                                <figcaption class="text-xs text-theme-forest/60 text-center">Menu</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <div class="relative w-full aspect-square rounded-2xl bg-theme-cream border border-theme-forest/10">
+                                    <img src="public/images/design/grain/icons/leaf.svg" alt="Inventory icon" loading="lazy" class="absolute inset-[26%] w-[48%] h-[48%] object-contain">
+                                </div>
+                                <figcaption class="text-xs text-theme-forest/60 text-center">Inventory</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <div class="relative w-full aspect-square rounded-2xl bg-theme-cream border border-theme-forest/10">
+                                    <img src="public/images/design/grain/icons/ask.svg" alt="Ask icon" loading="lazy" class="absolute inset-[26%] w-[48%] h-[48%] object-contain">
+                                </div>
+                                <figcaption class="text-xs text-theme-forest/60 text-center">Ask</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <div class="relative w-full aspect-square rounded-2xl bg-theme-cream border border-theme-forest/10">
+                                    <img src="public/images/design/grain/icons/camera.svg" alt="Scan icon" loading="lazy" class="absolute inset-[26%] w-[48%] h-[48%] object-contain">
+                                </div>
+                                <figcaption class="text-xs text-theme-forest/60 text-center">Scan</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Outcome -->
+                <section>
+                    <h3 class="case-heading">Where it is now</h3>
+                    <div class="case-body space-y-4">
+                        <p>
+                            Grain is live at <a href="https://graincost.com" target="_blank" class="text-theme-sea hover:underline">graincost.com</a>,
+                            with a 30-day free trial and Standard and Pro plans. There's a demo with an owner login
+                            and a staff login, so you can see both sides.
+                        </p>
+                        <p>Grain is early. A few bakery and bar owners use it now, and their feedback shapes what I build next.</p>
+                    </div>
+                </section>
+
+            </article>
+        </div>
+    </div>
+
+    <!-- Case study: Peek -->
+    <div id="case-peek" role="dialog" aria-modal="true" aria-labelledby="case-peek-title"
+        class="case-modal hidden fixed inset-0 z-50 bg-theme-wood/50 flex items-end lg:items-center justify-center lg:p-6 transition-opacity duration-500 opacity-0 pointer-events-none"
+        onclick="if(event.target === this) closeModal(this)">
+        <div class="case-panel bg-theme-white w-full max-w-4xl h-[100dvh] lg:h-[90dvh] lg:rounded-3xl overflow-y-auto overscroll-contain">
+
+            <div class="sticky top-0 z-10 bg-theme-white/90 backdrop-blur-md border-b border-theme-forest/10 flex items-center justify-between px-6 lg:px-8 lg:py-6 py-4">
+                <span class="text-sm font-medium text-theme-forest">Peek <span class="text-theme-forest/40">· Case study</span></span>
+                <button type="button" onclick="closeModal(this.closest('.case-modal'))" aria-label="Close"
+                    class="w-8 h-8 rounded-full border border-theme-forest/10 text-theme-forest hover:text-theme-sea hover:bg-theme-lake/10 transition-colors flex items-center justify-center text-lg leading-none">
+                    &times;
+                </button>
+            </div>
+
+            <article class="px-6 lg:px-12 py-10 lg:py-14 space-y-14 lg:space-y-20">
+
+                <!-- Header -->
+                <header class="space-y-8">
+                    <div class="flex items-center gap-5">
+                        <img src="public/images/peek-logo.png" alt="" class="w-14 h-14 rounded-xl object-contain border border-theme-forest/10 shadow-sm">
+                        <div>
+                            <h2 id="case-peek-title" class="font-display text-5xl text-theme-forest tracking-tight leading-none">Peek</h2>
+                            <p class="text-theme-sea font-medium mt-2">A full frontend overhaul of the experiences marketplace, from browsing to checkout</p>
+                        </div>
+                    </div>
+
+                    <dl class="grid grid-cols-2 lg:grid-cols-4 gap-6 py-6 border-y border-theme-forest/10 text-sm">
+                        <div>
+                            <dt class="case-meta-label">Role</dt>
+                            <dd class="text-theme-forest">Full stack engineer, product design lead</dd>
+                        </div>
+                        <div>
+                            <dt class="case-meta-label">Timeline</dt>
+                            <dd class="text-theme-forest">Dec 2022 - May 2025</dd>
+                        </div>
+                        <div>
+                            <dt class="case-meta-label">Built with</dt>
+                            <dd class="text-theme-forest">Elixir, Phoenix LiveView</dd>
+                        </div>
+                        <div>
+                            <dt class="case-meta-label">Live</dt>
+                            <dd><a href="https://www.peek.com/experiences" target="_blank" class="text-theme-sea hover:underline">peek.com ↗</a></dd>
+                        </div>
+                    </dl>
+
+                    <img src="public/images/design/peek/marketplace.webp" alt="The Peek experiences marketplace, with category icons above a grid of listings" class="case-media">
+                </header>
+
+                <!-- Context -->
+                <section>
+                    <h3 class="case-heading">The work</h3>
+                    <div class="case-body space-y-4">
+                        <p>
+                            Peek makes booking software for tour and activity operators, and runs a marketplace where
+                            people find things to do. When I joined, the marketplace was a dated landing page.
+                        </p>
+                        <p>
+                            I moved it to a new frontend framework, rebuilt the UI and architecture from scratch, and
+                            led product design across all of it: browsing, search, filter, and sort, through booking
+                            and checkout, with direct ownership over the interaction design and the technical decisions.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Filter -->
+                <section>
+                    <h3 class="case-heading">Filter</h3>
+                    <div class="case-body space-y-4 mb-8">
+                        <p>
+                            Top rated, keyword, price range, and dates live in one panel. Each section collapses, so
+                            the panel stays short until you open the part you need.
+                        </p>
+                        <p>I added these filters so people can narrow things down by rating, price, date, or keyword without leaving the page.</p>
+                    </div>
+                    <div class="grid grid-cols-5 gap-4 sm:gap-8 items-start">
+                        <figure class="col-span-3">
+                            <img src="public/images/design/peek/filter.webp" alt="Filter panel on desktop with keyword, price, and date sections open" loading="lazy" class="w-full">
+                            <figcaption class="case-caption">Desktop</figcaption>
+                        </figure>
+                        <figure class="col-span-2">
+                            <img src="public/images/design/peek/mobile-filter.webp" alt="Filter panel on mobile" loading="lazy" class="w-full rounded-2xl border border-theme-forest/10">
+                            <figcaption class="case-caption">Mobile</figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <!-- Booking and checkout -->
+                <section>
+                    <h3 class="case-heading">Booking and checkout</h3>
+                    <div class="case-body space-y-4 mb-10">
+                        <p>
+                            I rebuilt booking and checkout as a multi-step flow, with progress shown at every step so
+                            people always know where they are in the process and what's left.
+                        </p>
+                        <p>In the older flow, there wasn't a lot of fluidity in the booking and checkout process. I updated it to give people more efficiency, control, and visibility into what it involved.</p>
+                    </div>
+
+                    <div class="space-y-12">
+                        <div class="grid sm:grid-cols-2 gap-6 sm:gap-10 items-center">
+                            <div class="case-body space-y-2">
+                                <h4 class="font-medium text-theme-forest">The best time, already picked</h4>
+                                <p>
+                                    The booking widget opens with the best available date and time already selected,
+                                    so people can reserve right away or pick something else.
+                                </p>
+                            </div>
+                            <img src="public/images/design/peek/booking-widget.webp" alt="Booking widget with a date and time already selected" loading="lazy" class="w-full max-w-sm mx-auto rounded-2xl">
+                        </div>
+
+                        <figure>
+                            <img src="public/images/design/peek/checkout-desktop.webp" alt="Checkout on desktop: Contact and Payment steps, with the booking summary alongside" loading="lazy" class="case-media">
+                            <figcaption class="case-caption">Two steps, Contact then Payment, with the booking summary alongside</figcaption>
+                        </figure>
+
+                        <div class="grid sm:grid-cols-2 gap-6 sm:gap-10 items-center">
+                            <div class="case-body space-y-2">
+                                <h4 class="font-medium text-theme-forest">No account needed</h4>
+                                <p>
+                                    You can book as a guest with just an email, name, and phone number. Logging in is
+                                    there for a faster checkout, but it's never required.
+                                </p>
+                            </div>
+                            <img src="public/images/design/peek/checkout-mobile.webp" alt="Checkout on mobile, with the step indicator and booking summary" loading="lazy" class="w-full max-w-[260px] mx-auto rounded-2xl border border-theme-forest/10 shadow-lg">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Icons -->
+                <section>
+                    <h3 class="case-heading">Category icons</h3>
+                    <div class="case-body space-y-4 mb-8">
+                        <p>
+                            I designed the category icons: thirteen line icons, one for each way to browse, from
+                            Trending to Sporting Events.
+                        </p>
+                        <p>I wanted the site to have a little whimsy, so I hand-drew the icons, then vectorized them.</p>
+                    </div>
+                    <div class="grid grid-cols-4 sm:grid-cols-7 gap-3 sm:gap-4">
+                            <figure class="flex flex-col items-center gap-2">
+                                <div class="relative w-full aspect-square rounded-2xl bg-theme-cream border border-theme-forest/10">
+                                    <img src="public/images/design/peek/icons/trending.svg" alt="Trending icon" loading="lazy" class="absolute inset-[22%] w-[56%] h-[56%] object-contain">
+                                </div>
+                                <figcaption class="text-xs text-theme-forest/60 text-center">Trending</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <div class="relative w-full aspect-square rounded-2xl bg-theme-cream border border-theme-forest/10">
+                                    <img src="public/images/design/peek/icons/tours.svg" alt="Tours icon" loading="lazy" class="absolute inset-[22%] w-[56%] h-[56%] object-contain">
+                                </div>
+                                <figcaption class="text-xs text-theme-forest/60 text-center">Tours</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <div class="relative w-full aspect-square rounded-2xl bg-theme-cream border border-theme-forest/10">
+                                    <img src="public/images/design/peek/icons/families.svg" alt="Families icon" loading="lazy" class="absolute inset-[22%] w-[56%] h-[56%] object-contain">
+                                </div>
+                                <figcaption class="text-xs text-theme-forest/60 text-center">Families</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <div class="relative w-full aspect-square rounded-2xl bg-theme-cream border border-theme-forest/10">
+                                    <img src="public/images/design/peek/icons/dates.svg" alt="Dates icon" loading="lazy" class="absolute inset-[22%] w-[56%] h-[56%] object-contain">
+                                </div>
+                                <figcaption class="text-xs text-theme-forest/60 text-center">Dates</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <div class="relative w-full aspect-square rounded-2xl bg-theme-cream border border-theme-forest/10">
+                                    <img src="public/images/design/peek/icons/adventures.svg" alt="Adventures icon" loading="lazy" class="absolute inset-[22%] w-[56%] h-[56%] object-contain">
+                                </div>
+                                <figcaption class="text-xs text-theme-forest/60 text-center">Adventures</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <div class="relative w-full aspect-square rounded-2xl bg-theme-cream border border-theme-forest/10">
+                                    <img src="public/images/design/peek/icons/on-the-water.svg" alt="On the Water icon" loading="lazy" class="absolute inset-[22%] w-[56%] h-[56%] object-contain">
+                                </div>
+                                <figcaption class="text-xs text-theme-forest/60 text-center">On the Water</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <div class="relative w-full aspect-square rounded-2xl bg-theme-cream border border-theme-forest/10">
+                                    <img src="public/images/design/peek/icons/food-drink.svg" alt="Food &amp; Drink icon" loading="lazy" class="absolute inset-[22%] w-[56%] h-[56%] object-contain">
+                                </div>
+                                <figcaption class="text-xs text-theme-forest/60 text-center">Food &amp; Drink</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <div class="relative w-full aspect-square rounded-2xl bg-theme-cream border border-theme-forest/10">
+                                    <img src="public/images/design/peek/icons/art-culture.svg" alt="Art &amp; Culture icon" loading="lazy" class="absolute inset-[22%] w-[56%] h-[56%] object-contain">
+                                </div>
+                                <figcaption class="text-xs text-theme-forest/60 text-center">Art &amp; Culture</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <div class="relative w-full aspect-square rounded-2xl bg-theme-cream border border-theme-forest/10">
+                                    <img src="public/images/design/peek/icons/night-owls.svg" alt="Night Owls icon" loading="lazy" class="absolute inset-[22%] w-[56%] h-[56%] object-contain">
+                                </div>
+                                <figcaption class="text-xs text-theme-forest/60 text-center">Night Owls</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <div class="relative w-full aspect-square rounded-2xl bg-theme-cream border border-theme-forest/10">
+                                    <img src="public/images/design/peek/icons/in-the-air.svg" alt="In the Air icon" loading="lazy" class="absolute inset-[22%] w-[56%] h-[56%] object-contain">
+                                </div>
+                                <figcaption class="text-xs text-theme-forest/60 text-center">In the Air</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <div class="relative w-full aspect-square rounded-2xl bg-theme-cream border border-theme-forest/10">
+                                    <img src="public/images/design/peek/icons/shows.svg" alt="Shows icon" loading="lazy" class="absolute inset-[22%] w-[56%] h-[56%] object-contain">
+                                </div>
+                                <figcaption class="text-xs text-theme-forest/60 text-center">Shows</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <div class="relative w-full aspect-square rounded-2xl bg-theme-cream border border-theme-forest/10">
+                                    <img src="public/images/design/peek/icons/seasonal.svg" alt="Seasonal icon" loading="lazy" class="absolute inset-[22%] w-[56%] h-[56%] object-contain">
+                                </div>
+                                <figcaption class="text-xs text-theme-forest/60 text-center">Seasonal</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <div class="relative w-full aspect-square rounded-2xl bg-theme-cream border border-theme-forest/10">
+                                    <img src="public/images/design/peek/icons/sporting-events.svg" alt="Sporting Events icon" loading="lazy" class="absolute inset-[22%] w-[56%] h-[56%] object-contain">
+                                </div>
+                                <figcaption class="text-xs text-theme-forest/60 text-center">Sporting Events</figcaption>
+                            </figure>
+                    </div>
+
+                    <figure class="mt-10">
+                        <div class="rounded-2xl border border-theme-forest/10 bg-theme-white px-4 py-5 sm:px-6 sm:py-6 overflow-x-auto">
+                            <img src="public/images/design/peek/icon-bar.webp" alt="Category icon bar on the desktop marketplace" loading="lazy" class="w-full min-w-[640px]">
+                        </div>
+                        <figcaption class="case-caption">In the category bar on peek.com</figcaption>
+                    </figure>
+                </section>
+
+                <!-- Results -->
+                <section>
+                    <h3 class="case-heading">Results</h3>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="rounded-2xl border border-theme-forest/10 bg-theme-forest/[0.02] p-6">
+                            <p class="font-display text-5xl text-theme-forest">12%</p>
+                            <p class="case-body mt-2">uplift in booking conversion from A/B-tested UI improvements</p>
+                        </div>
+                        <div class="rounded-2xl border border-theme-forest/10 bg-theme-forest/[0.02] p-6">
+                            <p class="font-display text-5xl text-theme-forest">1,000s</p>
+                            <p class="case-body mt-2">of operators on the booking features I built, with millions in annual bookings</p>
+                        </div>
+                    </div>
+                </section>
+
+            </article>
+        </div>
+    </div>
+
     <div class="max-w-7xl mx-auto lg:grid lg:grid-cols-12 min-h-screen">
 
         <!-- Left Sidebar / Hero -->
@@ -88,9 +770,9 @@
                 </div>
 
                 <p class="text-sm lg:text-base text-theme-forest/60 leading-relaxed max-w-md">
-                    Full stack engineer with 6 years of product experience. I love collaborating, from bouncing around
-                    ideas
-                    to the final product.
+                    Full stack engineer with 6 years of
+                    <br />
+                    product experience.
                 </p>
             </div>
 
@@ -146,17 +828,53 @@
                 font-display lg:hidden font-medium flex items-center justify-center">
                         cm
                     </div>
-                    <div class="flex items-center gap-6 lg:gap-8 ml-auto">
+                    <div class="hidden lg:flex items-center gap-8 ml-auto">
                         <a href="#work"
-                            class="text-xs lg:text-sm font-medium tracking-wide text-theme-forest hover:text-theme-sea transition-colors">Work</a>
+                            class="text-sm font-medium tracking-wide text-theme-forest hover:text-theme-sea transition-colors">Work</a>
+                        <a href="#design"
+                            class="text-sm font-medium tracking-wide text-theme-forest hover:text-theme-sea transition-colors">Design</a>
+                        <a href="#watercolors"
+                            class="text-sm font-medium tracking-wide text-theme-forest hover:text-theme-sea transition-colors">Art</a>
                         <a href="#faq"
-                            class="text-xs lg:text-sm font-medium tracking-wide text-theme-forest hover:text-theme-sea transition-colors">FAQ</a>
+                            class="text-sm font-medium tracking-wide text-theme-forest hover:text-theme-sea transition-colors">FAQ</a>
                         <a href="#contact"
-                            class="text-xs lg:text-sm font-medium tracking-wide text-theme-forest hover:text-theme-sea transition-colors">Contact</a>
+                            class="text-sm font-medium tracking-wide text-theme-forest hover:text-theme-sea transition-colors">Contact</a>
                         <a href="public/Resume.pdf" onclick="event.preventDefault(); openModal('resume-modal')"
-                            class="hidden lg:block text-sm font-semibold bg-theme-forest border border-theme-forest text-theme-cream hover:bg-theme-lake/20 hover:text-theme-forest transition-colors duration-300 rounded-md p-2">
+                            class="text-sm font-semibold bg-theme-forest border border-theme-forest text-theme-cream hover:bg-theme-lake/20 hover:text-theme-forest transition-colors duration-300 rounded-md p-2">
                             Resume
                         </a>
+                    </div>
+
+                    <!-- Mobile menu toggle -->
+                    <button type="button" id="menu-toggle" aria-label="Open menu" aria-expanded="false"
+                        aria-controls="mobile-menu"
+                        class="lg:hidden w-9 h-9 -mr-1.5 flex flex-col items-center justify-center gap-[5px] rounded-md text-theme-forest">
+                        <span class="menu-bar block w-5 h-[1.5px] bg-theme-forest rounded-full transition-transform duration-300"></span>
+                        <span class="menu-bar block w-5 h-[1.5px] bg-theme-forest rounded-full transition-opacity duration-300"></span>
+                        <span class="menu-bar block w-5 h-[1.5px] bg-theme-forest rounded-full transition-transform duration-300"></span>
+                    </button>
+                </div>
+
+                <!-- Mobile menu panel -->
+                <div id="mobile-menu"
+                    class="lg:hidden grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
+                    <div class="overflow-hidden">
+                        <div class="flex flex-col px-6 pt-4 pb-8 border-b border-theme-forest/10">
+                            <a href="#work"
+                                class="font-display text-3xl text-theme-forest hover:text-theme-sea transition-colors py-2">Work</a>
+                            <a href="#design"
+                                class="font-display text-3xl text-theme-forest hover:text-theme-sea transition-colors py-2">Design</a>
+                            <a href="#watercolors"
+                                class="font-display text-3xl text-theme-forest hover:text-theme-sea transition-colors py-2">Art</a>
+                            <a href="#faq"
+                                class="font-display text-3xl text-theme-forest hover:text-theme-sea transition-colors py-2">FAQ</a>
+                            <a href="#contact"
+                                class="font-display text-3xl text-theme-forest hover:text-theme-sea transition-colors py-2">Contact</a>
+                            <a href="public/Resume.pdf" target="_blank"
+                                class="mt-4 self-start text-sm font-semibold bg-theme-forest border border-theme-forest text-theme-cream rounded-md px-4 py-2">
+                                Resume
+                            </a>
+                        </div>
                     </div>
                 </div>
             </nav>
@@ -164,53 +882,6 @@
             <main class="p-6 lg:p-16 space-y-16 lg:space-y-28 pt-12">
 
                 <div class="flex flex-col-reverse lg:flex-col gap-16 lg:gap-28">
-                    <!-- What I Build With -->
-                    <section>
-                        <span class="section-label">What I build with</span>
-
-                        <div
-                            class="p-4 lg:p-8 rounded-3xl bg-theme-forest/[0.02] border border-theme-forest/10 space-y-6 lg:space-y-8">
-                            <div class="grid sm:grid-cols-3 gap-6 lg:gap-8">
-                                <div class="space-y-3 lg:space-y-4">
-                                    <h2 class="font-medium text-theme-sea">Frontend</h2>
-                                    <ul class="space-y-2 text-sm text-theme-forest/60">
-                                        <li>JavasScript</li>
-                                        <li>TypeScript</li>
-                                        <li>Next.js</li>
-                                        <li>React</li>
-                                        <li>React Native</li>
-                                        <li>Tailwind CSS</li>
-                                        <li>Figma</li>
-                                    </ul>
-                                </div>
-
-                                <div class="space-y-3 lg:space-y-4">
-                                    <h2 class="font-medium text-theme-sea">Backend</h2>
-                                    <ul class="space-y-2 text-sm text-theme-forest/60">
-                                        <li>Node.js</li>
-                                        <li>Express</li>
-                                        <li>Elixir</li>
-                                        <li>Phoenix</li>
-                                        <li>REST & GraphQL</li>
-                                        <li>PostgreSQL</li>
-                                    </ul>
-                                </div>
-
-                                <div class="space-y-3 lg:space-y-4">
-                                    <h2 class="font-medium text-theme-sea">Tooling</h2>
-                                    <ul class="space-y-2 text-sm text-theme-forest/60">
-                                        <li>Claude Code / Codex</li>
-                                        <li>Git / GitHub</li>
-                                        <li>GitHub Actions (CI/CD)</li>
-                                        <li>Sentry</li>
-                                        <li>AWS</li>
-                                        <li>PostHog</li>
-                                        <li>A/B Testing</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
 
                     <!-- Selected Work -->
                     <section id="work">
@@ -232,8 +903,8 @@
                                                     class="font-display italic text-base text-theme-forest/40 group-hover:text-theme-sea group-hover:translate-x-1 transition-all">→</span>
                                             </h3>
                                             <p class="text-sm text-theme-forest/60 leading-relaxed max-w-lg">
-                                                Designed, built, and deployed end to end. A cost tracker for restaurants
-                                                and bars that source informally. React and Express on Postgres.
+                                                Designed, built, and deployed end to end. A cost tracker for purchasing
+                                                and inventory. React and Express on Postgres.
                                             </p>
                                         </div>
                                     </div>
@@ -351,6 +1022,238 @@
                         </div>
                     </section>
                 </div>
+
+                <!-- Design Work -->
+                <!--
+                    Each tile opens its case study modal (see the "Case study" blocks near the top of <body>).
+                    Tile cover: replace the placeholder <div> inside the tile button with
+                    <img src="public/images/design/your-image.png" alt="..." class="w-full h-full object-cover" />
+                    Case study media: replace any <div class="media-slot ..."> with
+                    <img src="..." alt="..." class="case-media aspect-[4/3]"> or
+                    <video src="..." class="case-media aspect-[4/3]" autoplay muted loop playsinline></video>
+                    Text with class="case-prompt" is a writing prompt: replace it and remove that class.
+                -->
+                <section id="design">
+                    <span class="section-label">Design</span>
+                    <p class="text-sm text-theme-forest/60 leading-relaxed max-w-lg -mt-2 mb-8">
+                        Because of my background in fine arts, I design the things I build. I usually prototype in code, but I am comfortable in Figma, too.
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-6 lg:gap-8">
+
+                        <article class="group space-y-4">
+                            <button type="button" data-case="case-grain" aria-haspopup="dialog"
+                                class="block w-full aspect-[4/3] rounded-2xl overflow-hidden border border-theme-forest/10 bg-theme-forest/[0.02] shadow-sm">
+                                <div
+                                    class="w-full h-full bg-gradient-to-br from-theme-sea/10 via-theme-cream to-theme-lake/20 px-6 pt-8 group-hover:scale-[1.02] transition-transform duration-500">
+                                    <div class="grid grid-cols-2 gap-4 items-start">
+                                        <img src="public/images/design/grain/log.webp" alt="" loading="lazy" class="w-full rounded-xl border border-theme-forest/10 shadow-lg translate-y-4">
+                                        <img src="public/images/design/grain/menu.webp" alt="" loading="lazy" class="w-full rounded-xl border border-theme-forest/10 shadow-lg">
+                                    </div>
+                                </div>
+                            </button>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between gap-3">
+                                    <h3>
+                                        <button type="button" data-case="case-grain" aria-haspopup="dialog"
+                                            class="font-medium text-lg text-theme-forest group-hover:text-theme-sea transition-colors flex items-center gap-2">
+                                            Grain
+                                            <span class="font-display italic text-base text-theme-forest/40 group-hover:text-theme-sea group-hover:translate-x-1 transition-all">→</span>
+                                        </button>
+                                    </h3>
+                                    <span
+                                        class="text-xs text-theme-sea whitespace-nowrap font-medium bg-theme-lake/10 rounded-md px-2 py-1">
+                                        Product design
+                                    </span>
+                                </div>
+                                <p class="text-sm text-theme-forest/60 leading-relaxed">
+                                    Designed end to end, from the first flows to the final UI, for a cost tracker
+                                    built for restaurants, bars, bakeries, cafes, and anyone with a kitchen.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="group space-y-4">
+                            <button type="button" data-case="case-peek" aria-haspopup="dialog"
+                                class="block w-full aspect-[4/3] rounded-2xl overflow-hidden border border-theme-forest/10 bg-theme-forest/[0.02] shadow-sm">
+                                <div
+                                    class="w-full h-full flex items-center justify-center bg-gradient-to-br from-theme-sea/10 via-theme-cream to-theme-lake/10 p-8 sm:p-10 group-hover:scale-[1.02] transition-transform duration-500">
+                                    <div class="grid grid-cols-4 gap-5 sm:gap-6 w-full opacity-80"><img src="public/images/design/peek/icons/trending.svg" alt="" loading="lazy" class="w-full aspect-square object-contain"><img src="public/images/design/peek/icons/tours.svg" alt="" loading="lazy" class="w-full aspect-square object-contain"><img src="public/images/design/peek/icons/families.svg" alt="" loading="lazy" class="w-full aspect-square object-contain"><img src="public/images/design/peek/icons/dates.svg" alt="" loading="lazy" class="w-full aspect-square object-contain"><img src="public/images/design/peek/icons/adventures.svg" alt="" loading="lazy" class="w-full aspect-square object-contain"><img src="public/images/design/peek/icons/on-the-water.svg" alt="" loading="lazy" class="w-full aspect-square object-contain"><img src="public/images/design/peek/icons/food-drink.svg" alt="" loading="lazy" class="w-full aspect-square object-contain"><img src="public/images/design/peek/icons/art-culture.svg" alt="" loading="lazy" class="w-full aspect-square object-contain"><img src="public/images/design/peek/icons/night-owls.svg" alt="" loading="lazy" class="w-full aspect-square object-contain"><img src="public/images/design/peek/icons/in-the-air.svg" alt="" loading="lazy" class="w-full aspect-square object-contain"><img src="public/images/design/peek/icons/shows.svg" alt="" loading="lazy" class="w-full aspect-square object-contain"><img src="public/images/design/peek/icons/seasonal.svg" alt="" loading="lazy" class="w-full aspect-square object-contain"></div>
+                                </div>
+                            </button>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between gap-3">
+                                    <h3>
+                                        <button type="button" data-case="case-peek" aria-haspopup="dialog"
+                                            class="font-medium text-lg text-theme-forest group-hover:text-theme-sea transition-colors flex items-center gap-2">
+                                            Peek marketplace
+                                            <span class="font-display italic text-base text-theme-forest/40 group-hover:text-theme-sea group-hover:translate-x-1 transition-all">→</span>
+                                        </button>
+                                    </h3>
+                                    <span
+                                        class="text-xs text-theme-sea whitespace-nowrap font-medium bg-theme-lake/10 rounded-md px-2 py-1">
+                                        Redesign
+                                    </span>
+                                </div>
+                                <p class="text-sm text-theme-forest/60 leading-relaxed">
+                                    Overhauled the experiences marketplace's frontend architecture and design, from
+                                    browsing and search through booking and checkout.
+                                </p>
+                            </div>
+                        </article>
+
+                    </div>
+                </section>
+
+                <!-- Watercolors -->
+                <!-- To add a painting: put name.jpg and name-thumb.jpg (converted to sRGB) in public/images/watercolors/ and copy a <figure>. -->
+                <section id="watercolors">
+                    <span class="section-label">Watercolors</span>
+                    <p class="text-sm text-theme-forest/60 leading-relaxed max-w-lg -mt-2 mb-8">
+                        I still paint - mostly fruit, flowers, and places I love.
+                    </p>
+
+                    <div class="painting-gallery columns-2 sm:columns-3 gap-4">
+                        <figure class="break-inside-avoid mb-4">
+                            <button type="button" class="painting-thumb group block w-full rounded-2xl overflow-hidden border border-theme-forest/10 shadow-sm cursor-zoom-in"
+                                data-full="public/images/watercolors/flowers.jpg" data-title="Flowers" aria-label="View Flowers">
+                                <img src="public/images/watercolors/flowers-thumb.jpg" width="647" height="1100" alt="Flowers, watercolor painting" loading="lazy"
+                                    class="w-full h-auto group-hover:scale-[1.03] transition-transform duration-500">
+                            </button>
+                            <figcaption class="text-xs text-theme-forest/50 mt-2">Flowers</figcaption>
+                        </figure>
+
+                        <figure class="break-inside-avoid mb-4">
+                            <button type="button" class="painting-thumb group block w-full rounded-2xl overflow-hidden border border-theme-forest/10 shadow-sm cursor-zoom-in"
+                                data-full="public/images/watercolors/herbs.jpg" data-title="Herbs" aria-label="View Herbs">
+                                <img src="public/images/watercolors/herbs-thumb.jpg" width="618" height="1100" alt="Herbs, watercolor painting" loading="lazy"
+                                    class="w-full h-auto group-hover:scale-[1.03] transition-transform duration-500">
+                            </button>
+                            <figcaption class="text-xs text-theme-forest/50 mt-2">Herbs</figcaption>
+                        </figure>
+
+                        <figure class="break-inside-avoid mb-4">
+                            <button type="button" class="painting-thumb group block w-full rounded-2xl overflow-hidden border border-theme-forest/10 shadow-sm cursor-zoom-in"
+                                data-full="public/images/watercolors/iris.jpg" data-title="Iris" aria-label="View Iris">
+                                <img src="public/images/watercolors/iris-thumb.jpg" width="825" height="1100" alt="Iris, watercolor painting" loading="lazy"
+                                    class="w-full h-auto group-hover:scale-[1.03] transition-transform duration-500">
+                            </button>
+                            <figcaption class="text-xs text-theme-forest/50 mt-2">Iris</figcaption>
+                        </figure>
+
+                        <figure class="break-inside-avoid mb-4">
+                            <button type="button" class="painting-thumb group block w-full rounded-2xl overflow-hidden border border-theme-forest/10 shadow-sm cursor-zoom-in"
+                                data-full="public/images/watercolors/ithaca.jpg" data-title="Ithaca" aria-label="View Ithaca">
+                                <img src="public/images/watercolors/ithaca-thumb.jpg" width="618" height="1100" alt="Ithaca, watercolor painting" loading="lazy"
+                                    class="w-full h-auto group-hover:scale-[1.03] transition-transform duration-500">
+                            </button>
+                            <figcaption class="text-xs text-theme-forest/50 mt-2">Ithaca</figcaption>
+                        </figure>
+
+                        <figure class="break-inside-avoid mb-4">
+                            <button type="button" class="painting-thumb group block w-full rounded-2xl overflow-hidden border border-theme-forest/10 shadow-sm cursor-zoom-in"
+                                data-full="public/images/watercolors/new_hampshire.jpg" data-title="New Hampshire" aria-label="View New Hampshire">
+                                <img src="public/images/watercolors/new_hampshire-thumb.jpg" width="638" height="1100" alt="New Hampshire, watercolor painting" loading="lazy"
+                                    class="w-full h-auto group-hover:scale-[1.03] transition-transform duration-500">
+                            </button>
+                            <figcaption class="text-xs text-theme-forest/50 mt-2">New Hampshire</figcaption>
+                        </figure>
+
+                        <figure class="break-inside-avoid mb-4">
+                            <button type="button" class="painting-thumb group block w-full rounded-2xl overflow-hidden border border-theme-forest/10 shadow-sm cursor-zoom-in"
+                                data-full="public/images/watercolors/oranges.jpg" data-title="Oranges" aria-label="View Oranges">
+                                <img src="public/images/watercolors/oranges-thumb.jpg" width="618" height="1100" alt="Oranges, watercolor painting" loading="lazy"
+                                    class="w-full h-auto group-hover:scale-[1.03] transition-transform duration-500">
+                            </button>
+                            <figcaption class="text-xs text-theme-forest/50 mt-2">Oranges</figcaption>
+                        </figure>
+
+                        <figure class="break-inside-avoid mb-4">
+                            <button type="button" class="painting-thumb group block w-full rounded-2xl overflow-hidden border border-theme-forest/10 shadow-sm cursor-zoom-in"
+                                data-full="public/images/watercolors/pomegranate.jpg" data-title="Pomegranate" aria-label="View Pomegranate">
+                                <img src="public/images/watercolors/pomegranate-thumb.jpg" width="825" height="1100" alt="Pomegranate, watercolor painting" loading="lazy"
+                                    class="w-full h-auto group-hover:scale-[1.03] transition-transform duration-500">
+                            </button>
+                            <figcaption class="text-xs text-theme-forest/50 mt-2">Pomegranate</figcaption>
+                        </figure>
+
+                        <figure class="break-inside-avoid mb-4">
+                            <button type="button" class="painting-thumb group block w-full rounded-2xl overflow-hidden border border-theme-forest/10 shadow-sm cursor-zoom-in"
+                                data-full="public/images/watercolors/poppy.jpg" data-title="Poppy" aria-label="View Poppy">
+                                <img src="public/images/watercolors/poppy-thumb.jpg" width="825" height="1100" alt="Poppy, watercolor painting" loading="lazy"
+                                    class="w-full h-auto group-hover:scale-[1.03] transition-transform duration-500">
+                            </button>
+                            <figcaption class="text-xs text-theme-forest/50 mt-2">Poppy</figcaption>
+                        </figure>
+
+                        <figure class="break-inside-avoid mb-4">
+                            <button type="button" class="painting-thumb group block w-full rounded-2xl overflow-hidden border border-theme-forest/10 shadow-sm cursor-zoom-in"
+                                data-full="public/images/watercolors/tomatoes.jpg" data-title="Tomatoes" aria-label="View Tomatoes">
+                                <img src="public/images/watercolors/tomatoes-thumb.jpg" width="618" height="1100" alt="Tomatoes, watercolor painting" loading="lazy"
+                                    class="w-full h-auto group-hover:scale-[1.03] transition-transform duration-500">
+                            </button>
+                            <figcaption class="text-xs text-theme-forest/50 mt-2">Tomatoes</figcaption>
+                        </figure>
+
+                        <figure class="break-inside-avoid mb-4">
+                            <button type="button" class="painting-thumb group block w-full rounded-2xl overflow-hidden border border-theme-forest/10 shadow-sm cursor-zoom-in"
+                                data-full="public/images/watercolors/washington.jpg" data-title="Washington" aria-label="View Washington">
+                                <img src="public/images/watercolors/washington-thumb.jpg" width="618" height="1100" alt="Washington, watercolor painting" loading="lazy"
+                                    class="w-full h-auto group-hover:scale-[1.03] transition-transform duration-500">
+                            </button>
+                            <figcaption class="text-xs text-theme-forest/50 mt-2">Washington</figcaption>
+                        </figure>
+
+                    </div>
+                </section>
+
+                <!-- What I Build With -->
+                <section>
+                    <span class="section-label">What I build with</span>
+
+                    <div
+                        class="p-4 lg:p-8 rounded-3xl bg-theme-forest/[0.02] border border-theme-forest/10 space-y-6 lg:space-y-8">
+                        <div class="grid sm:grid-cols-3 gap-6 lg:gap-8">
+                            <div class="space-y-3 lg:space-y-4">
+                                <h2 class="font-medium text-theme-sea">Frontend</h2>
+                                <ul class="space-y-2 text-sm text-theme-forest/60">
+                                    <li>JavasScript</li>
+                                    <li>TypeScript</li>
+                                    <li>Next.js</li>
+                                    <li>React</li>
+                                    <li>React Native</li>
+                                    <li>Tailwind CSS</li>
+                                    <li>Figma</li>
+                                </ul>
+                            </div>
+
+                            <div class="space-y-3 lg:space-y-4">
+                                <h2 class="font-medium text-theme-sea">Backend</h2>
+                                <ul class="space-y-2 text-sm text-theme-forest/60">
+                                    <li>Node.js</li>
+                                    <li>Express</li>
+                                    <li>Elixir</li>
+                                    <li>Phoenix</li>
+                                    <li>REST & GraphQL</li>
+                                    <li>PostgreSQL</li>
+                                </ul>
+                            </div>
+
+                            <div class="space-y-3 lg:space-y-4">
+                                <h2 class="font-medium text-theme-sea">Tooling</h2>
+                                <ul class="space-y-2 text-sm text-theme-forest/60">
+                                    <li>Claude Code / Codex</li>
+                                    <li>Git / GitHub</li>
+                                    <li>GitHub Actions (CI/CD)</li>
+                                    <li>Sentry</li>
+                                    <li>AWS</li>
+                                    <li>PostHog</li>
+                                    <li>A/B Testing</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
                 <!-- FAQ -->
                 <section id="faq">
