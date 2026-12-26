@@ -1789,6 +1789,10 @@ body {
   --tw-text-opacity: 1;
   color: rgb(15 109 91 / var(--tw-text-opacity));
 }
+.hover\:text-theme-white:hover {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity));
+}
 .hover\:underline:hover {
   text-decoration-line: underline;
 }
@@ -1814,8 +1818,16 @@ body {
   --tw-text-opacity: 1;
   color: rgb(15 109 91 / var(--tw-text-opacity));
 }
+.group:hover .group-hover\:text-theme-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity));
+}
 .group:hover .group-hover\:underline {
   text-decoration-line: underline;
+}
+.group:hover .group-hover\:invert {
+  --tw-invert: invert(100%);
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
 }
 @media (min-width: 640px) {
 
